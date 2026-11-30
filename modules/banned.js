@@ -1,47 +1,62 @@
 'use strict';
-const fs = require('fs');
+
+const fs   = require('fs');
 const path = require('path');
 
-const BANNED_FILE = path.join(__dirname, '..', 'data', 'banned.json');
+const BANNED_PATH = path.join(__dirname, '..', 'data', 'banned.json');
 
-function loadBanned() {
-    if (!fs.existsSync(path.dirname(BANNED_FILE))) fs.mkdirSync(path.dirname(BANNED_FILE), { recursive: true });
-    if (!fs.existsSync(BANNED_FILE)) fs.writeFileSync(BANNED_FILE, JSON.stringify({ banned: [] }, null, 2));
-    return JSON.parse(fs.readFileSync(BANNED_FILE, 'utf-8'));
+function load() {
+    const dir = path.dirname(BANNED_PATH);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    if (!fs.existsSync(BANNED_PATH)) fs.writeFileSync(BANNED_PATH, JSON.stringify([], null, 2));
+    return JSON.parse(fs.readFileSync(BANNED_PATH, 'utf-8'));
 }
 
-function saveBanned(data) {
-    fs.writeFileSync(BANNED_FILE, JSON.stringify(data, null, 2));
+function save(data) {
+    fs.writeFileSync(BANNED_PATH, JSON.stringify(data, null, 2));
 }
 
-function cleanNumber(userId) {
-    return userId.replace('@s.whatsapp.net', '').replace('@lid', '').replace(/[^0-9]/g, '');
+function cleanNum(jid) {
+    if (!jid) return '';
+    const str = typeof jid === 'object' ? (jid.id || jid.jid || String(jid)) : String(jid);
+    return str.replace('@s.whatsapp.net', '').replace('@lid', '').replace(/[^0-9]/g, '');
 }
 
-function isBanned(userId) {
-    const num = cleanNumber(userId);
-    const db = loadBanned();
-    return db.banned.some(e => (typeof e === 'object' ? e.num : e) === num);
+// Ban hinzufügen
+function addBan(jid, bannedBy, reason = 'Kein Grund angegeben') {
+    const list = load();
+    const num  = cleanNum(jid);
+    if (list.find(b => b.num === num)) return false; // bereits gebannt
+    list.push({
+        jid,
+        num,
+        bannedBy: cleanNum(bannedBy),
+        reason,
+        bannedAt: new Date().toISOString()
+    });
+    save(list);
+    return true;
 }
 
-function banUser(userId, reason = 'No reason given') {
-    const num = cleanNumber(userId);
-    const db = loadBanned();
-    if (!db.banned.some(e => (typeof e === 'object' ? e.num : e) === num)) {
-        db.banned.push({ num, jid: userId, reason, bannedAt: new Date().toISOString() });
-        saveBanned(db);
-    }
+// Ban entfernen
+function removeBan(jid) {
+    const list    = load();
+    const num     = cleanNum(jid);
+    const newList = list.filter(b => b.num !== num);
+    if (newList.length === list.length) return false; // nicht gefunden
+    save(newList);
+    return true;
 }
 
-function unbanUser(userId) {
-    const num = cleanNumber(userId);
-    const db = loadBanned();
-    db.banned = db.banned.filter(e => (typeof e === 'object' ? e.num : e) !== num);
-    saveBanned(db);
+// Ist gebannt?
+function isBanned(jid) {
+    const num = cleanNum(jid);
+    return load().find(b => b.num === num) || null;
 }
 
-function getBannedList() {
-    return loadBanned().banned;
+// Alle Gebannten
+function getBanList() {
+    return load();
 }
 
-module.exports = { isBanned, banUser, unbanUser, getBannedList, cleanNumber };
+module.exports = { addBan, removeBan, isBanned, getBanList, cleanNum };
