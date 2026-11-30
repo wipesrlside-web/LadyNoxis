@@ -169,7 +169,7 @@ async function startBot(isReconnect = false) {
             creds: state.creds,
             keys: makeCacheableSignalKeyStore(state.keys, pino({ level: 'silent' }))
         },
-        browser: Browsers.macOS('Chrome'),
+        browser: Browsers.ubuntu('Chrome'),
         markOnlineOnConnect: true,
     });
 
