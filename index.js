@@ -21,13 +21,13 @@ const fs = require('fs');
 //  OWNER KONFIGURATION
 // ─────────────────────────────────────────────
 global.OWNER_NUMBERS = [
+    '4915229548475',
     '4915229550903',
+    '4915237853646',
+    '4915229236623',
     '4915146743828',
 ];
-global.OWNER_LIDS = [
-    '45587504316560',
-    '135102910709881',
-];
+global.OWNER_LIDS = [];
 global.CO_OWNER_NUMBERS = [];
 global.CO_OWNER_LIDS    = [];
 global.OWNER_JIDS = [
@@ -57,12 +57,12 @@ async function showBanner() {
     console.log(banner);
 
     const info = boxen(
-        chalk.magenta.bold('  💜 LADY NOXIS  ') + chalk.gray('v1.0.0') + '\n' +
+        chalk.magenta.bold('  💖 LADY NOXIS 💖  ') + chalk.gray('v1.0.0') + '\n' +
         chalk.gray('─────────────────────────────') + '\n' +
-        chalk.green('  ✓ ') + chalk.white('Status: ') + chalk.greenBright('ONLINE') + '\n' +
-        chalk.yellow('  ⚡ ') + chalk.white('Engine: ') + chalk.yellowBright('Baileys v7') + '\n' +
-        chalk.magenta('  ★ ') + chalk.white('Prefix: ') + chalk.magentaBright('.') + '\n' +
-        chalk.cyan('  ◎ ') + chalk.white('Mode:   ') + chalk.cyanBright('Pairing Code'),
+        chalk.green('  ✓ ') + chalk.white('Status: ') + chalk.greenBright('ONLINE 🌸') + '\n' +
+        chalk.yellow('  ✨ ') + chalk.white('Engine: ') + chalk.yellowBright('Baileys v7') + '\n' +
+        chalk.magenta('  💅 ') + chalk.white('Prefix: ') + chalk.magentaBright('.') + '\n' +
+        chalk.cyan('  🦋 ') + chalk.white('Mode:   ') + chalk.cyanBright('Pairing Code'),
         { padding: 1, margin: 1, borderStyle: 'double', borderColor: 'magenta' }
     );
     console.log(info);
@@ -78,9 +78,9 @@ async function loadingAnimation(text, duration = 800) {
 async function bootSequence() {
     await showBanner();
     for (const [text, dur] of [
-        ['Initialisiere LADY NOXIS...', 600],
-        ['Lade Module...', 800],
-        ['Verbinde mit WhatsApp...', 1000],
+        ['💖 Initialisiere LADY NOXIS...', 600],
+        ['🌸 Lade Module...', 800],
+        ['✨ Verbinde mit WhatsApp...', 1000],
     ]) {
         await loadingAnimation(text, dur);
     }
@@ -95,14 +95,14 @@ function getPairingNumber() {
         const rl = readline.createInterface({ input: process.stdin, output: process.stdout, terminal: true });
         console.log();
         console.log(boxen(
-            chalk.magenta.bold('  📱 PAIRING SYSTEM — LADY NOXIS  ') + '\n' +
+            chalk.magenta.bold('  💖 PAIRING SYSTEM — LADY NOXIS 💖  ') + '\n' +
             chalk.gray('─────────────────────────────────') + '\n' +
-            chalk.white('  Gib deine WhatsApp Nummer ein\n') +
+            chalk.white('  Gib deine WhatsApp Nummer ein 🌸\n') +
             chalk.gray('  Format: ') + chalk.greenBright('4917612345678') + '\n' +
             chalk.gray('  (mit Ländervorwahl, ohne +)'),
             { padding: 1, margin: { top: 0, bottom: 1, left: 2, right: 2 }, borderStyle: 'round', borderColor: 'magenta' }
         ));
-        rl.question(chalk.magenta('  ➤ ') + chalk.white('Nummer: '), (answer) => {
+        rl.question(chalk.magenta('  💅 ') + chalk.white('Nummer: '), (answer) => {
             rl.close();
             resolve(answer.replace(/[^0-9]/g, ''));
         });
@@ -149,9 +149,9 @@ async function startBot(isReconnect = false) {
         if (fs.existsSync(NUMBER_FILE)) {
             savedPhoneNumber = fs.readFileSync(NUMBER_FILE, 'utf-8').trim();
             console.log(boxen(
-                chalk.magenta.bold('  📱 PAIRING SYSTEM — LADY NOXIS  ') + '\n' +
+                chalk.magenta.bold('  💖 PAIRING SYSTEM — LADY NOXIS 💖  ') + '\n' +
                 chalk.gray('─────────────────────────────────') + '\n' +
-                chalk.white('  Gespeicherte Nummer: ') + chalk.greenBright('+' + savedPhoneNumber) + '\n' +
+                chalk.white('  Gespeicherte Nummer: ') + chalk.greenBright('+' + savedPhoneNumber) + ' 🌸\n' +
                 chalk.gray('  (session löschen zum Ändern)'),
                 { padding: 1, margin: { top: 0, bottom: 1, left: 2, right: 2 }, borderStyle: 'round', borderColor: 'magenta' }
             ));
@@ -175,49 +175,49 @@ async function startBot(isReconnect = false) {
 
     if (!sock.authState.creds.registered) {
         await sleep(1500);
-        const spinner = ora({ text: chalk.magenta('Pairing Code wird generiert...'), spinner: 'aesthetic', color: 'magenta' }).start();
+        const spinner = ora({ text: chalk.magenta('💖 Pairing Code wird generiert...'), spinner: 'aesthetic', color: 'magenta' }).start();
         await sleep(2000);
         try {
             const code = await sock.requestPairingCode(savedPhoneNumber);
             spinner.stop();
             console.log();
             console.log(boxen(
-                chalk.green.bold('  ✓ PAIRING CODE ERHALTEN  ') + '\n' +
+                chalk.green.bold('  ✓ PAIRING CODE ERHALTEN 💖  ') + '\n' +
                 chalk.gray('─────────────────────────────────') + '\n\n' +
                 chalk.white('  Code: ') + chalk.bgMagenta.black.bold('  ' + code + '  ') + '\n\n' +
                 chalk.gray('  WhatsApp → Verknüpfte Geräte\n') +
-                chalk.gray('  → Gerät verknüpfen → Code eingeben'),
+                chalk.gray('  → Gerät verknüpfen → Code eingeben 🌸'),
                 { padding: 1, margin: { top: 1, bottom: 1, left: 2, right: 2 }, borderStyle: 'double', borderColor: 'magenta' }
             ));
         } catch (e) {
-            spinner.fail(chalk.red('Fehler beim Pairing: ' + e.message));
+            spinner.fail(chalk.red('💔 Fehler beim Pairing: ' + e.message));
         }
     }
 
     // Commands laden
-    console.log(chalk.magenta('\n  ╔═══════════════════════════════╗'));
-    console.log(chalk.magenta('  ║   ') + chalk.white.bold('LADY NOXIS COMMANDS LADEN') + chalk.magenta('  ║'));
-    console.log(chalk.magenta('  ╚═══════════════════════════════╝\n'));
+    console.log(chalk.magenta('\n  ╔══════════════════════════════════╗'));
+    console.log(chalk.magenta('  ║  ') + chalk.white.bold('💖 LADY NOXIS COMMANDS LADEN 🌸') + chalk.magenta('  ║'));
+    console.log(chalk.magenta('  ╚══════════════════════════════════╝\n'));
     loadCommands();
 
     // Connection events
     sock.ev.on('connection.update', async ({ connection, lastDisconnect }) => {
         if (connection === 'close') {
             const shouldReconnect = lastDisconnect?.error?.output?.statusCode !== DisconnectReason.loggedOut;
-            console.log(chalk.red('\n  [!] LADY NOXIS — Verbindung getrennt'));
+            console.log(chalk.red('\n  [!] 💔 LADY NOXIS — Verbindung getrennt'));
             if (shouldReconnect) {
-                console.log(chalk.yellow('  [→] Neuverbindung...'));
+                console.log(chalk.yellow('  [→] 🌸 Neuverbindung...'));
                 await sleep(3000);
                 startBot(true);
             } else {
-                console.log(chalk.red('  [✗] Ausgeloggt. Session löschen und neu starten.'));
+                console.log(chalk.red('  [✗] 💔 Ausgeloggt. Session löschen und neu starten.'));
                 process.exit(1);
             }
         } else if (connection === 'open') {
             console.log(
-                '\n' + chalk.magenta('  ╔══════════════════════════════════════╗') + '\n' +
-                chalk.magenta('  ║  ') + chalk.white.bold('💜 LADY NOXIS ERFOLGREICH VERBUNDEN!') + chalk.magenta('  ║') + '\n' +
-                chalk.magenta('  ╚══════════════════════════════════════╝') + '\n'
+                '\n' + chalk.magenta('  ╔══════════════════════════════════════════╗') + '\n' +
+                chalk.magenta('  ║  ') + chalk.white.bold('💖 LADY NOXIS ist online! 🌸') + chalk.magenta('            ║') + '\n' +
+                chalk.magenta('  ╚══════════════════════════════════════════╝') + '\n'
             );
         }
     });
@@ -239,12 +239,12 @@ async function startBot(isReconnect = false) {
 
         // Not added by owner — leave
         try {
-            await sock.sendMessage(id, { text: '❌ Ich wurde nicht von einem Owner hinzugefügt. Ich verlasse die Gruppe.' });
+            await sock.sendMessage(id, { text: '🌸 Ich wurde nicht von einem Owner hinzugefügt~ Ich verlasse die Gruppe. 💔' });
             await sleep(1000);
             await sock.groupLeave(id);
-            console.log(chalk.yellow(`  [ANTI-BOT] Gruppe verlassen (nicht von Owner hinzugefügt): ${id}`));
+            console.log(chalk.yellow(`  [ANTI-BOT] 🌸 Gruppe verlassen (nicht von Owner hinzugefügt): ${id}`));
         } catch (e) {
-            console.error(chalk.red(`  [ANTI-BOT] Fehler: ${e.message}`));
+            console.error(chalk.red(`  [ANTI-BOT] 💔 Fehler: ${e.message}`));
         }
     });
 
@@ -272,7 +272,7 @@ async function startBot(isReconnect = false) {
             try {
                 const { isBanned } = require('./modules/banned');
                 if (isBanned(sender) && body.startsWith('.')) {
-                    await sock.sendMessage(from, { text: '🚫 Du bist vom Bot gebannt.' }, { quoted: msg });
+                    await sock.sendMessage(from, { text: '🚫 Du bist vom Bot gebannt~ 💔' }, { quoted: msg });
                     continue;
                 }
             } catch {}
@@ -348,7 +348,7 @@ async function startBot(isReconnect = false) {
                 await cmd.execute(sock, msg, args, { from, sender, senderNum, pushName, isGroup, commands });
             } catch (e) {
                 console.error(chalk.red(`  [CMD ERROR] ${cmdName}: ${e.message}`));
-                await sock.sendMessage(from, { text: `❌ Fehler beim Ausführen von .${cmdName}: ${e.message}` }, { quoted: msg });
+                await sock.sendMessage(from, { text: `💔 Oopsie~ Fehler beim Ausführen von .${cmdName}: ${e.message} 🌸` }, { quoted: msg });
             }
         }
     });
@@ -358,10 +358,10 @@ async function startBot(isReconnect = false) {
 //  ERROR HANDLING
 // ─────────────────────────────────────────────
 process.on('unhandledRejection', (reason) => {
-    console.error(chalk.red('  [LADY NOXIS] unhandledRejection:'), reason);
+    console.error(chalk.red('  [💖 LADY NOXIS] unhandledRejection:'), reason);
 });
 process.on('uncaughtException', (err) => {
-    console.error(chalk.red('  [LADY NOXIS] uncaughtException:'), err.message);
+    console.error(chalk.red('  [💖 LADY NOXIS] uncaughtException:'), err.message);
 });
 
 startBot();
