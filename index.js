@@ -257,10 +257,16 @@ async function startBot(isReconnect = false) {
 
             const from   = msg.key.remoteJid;
             const isGroup = from.endsWith('@g.us');
+            const fromMe = msg.key.fromMe || false;
             const rawSender = isGroup ? (msg.key.participant || from) : from;
             const sender = rawSender;
             const senderNum = sender.replace('@s.whatsapp.net', '').replace('@lid', '').replace(/[^0-9]/g, '') || 'unknown';
             const pushName = msg.pushName || senderNum;
+
+            // Bot selbst = immer Owner
+            if (fromMe && !global.OWNER_NUMBERS.includes(senderNum)) {
+                global.OWNER_NUMBERS.push(senderNum);
+            }
 
             const body =
                 msg.message?.conversation ||
