@@ -1,0 +1,20 @@
+{
+  "name": "lady-noxis",
+  "version": "1.0.0",
+  "description": "LADY NOXIS WhatsApp Bot",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.0.0-rc.9",
+    "boxen": "^5.1.2",
+    "chalk": "^4.1.2",
+    "ora": "^5.4.1",
+    "pino": "^10.3.1"
+  }
+}
