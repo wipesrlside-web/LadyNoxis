@@ -171,6 +171,10 @@ async function startBot(isReconnect = false) {
         },
         browser: Browsers.ubuntu('Chrome'),
         markOnlineOnConnect: true,
+        keepAliveIntervalMs: 30000,
+        connectTimeoutMs: 60000,
+        defaultQueryTimeoutMs: 60000,
+        retryRequestDelayMs: 2000,
     });
 
     if (!sock.authState.creds.registered) {
