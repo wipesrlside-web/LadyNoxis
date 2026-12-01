@@ -364,10 +364,23 @@ async function startBot(isReconnect = false) {
 //  ERROR HANDLING
 // ─────────────────────────────────────────────
 process.on('unhandledRejection', (reason) => {
-    console.error(chalk.red('  [💖 LADY NOXIS] unhandledRejection:'), reason);
+    const msg = reason?.message || String(reason);
+    if (
+        msg.includes('rate-overlimit') ||
+        msg.includes('Connection Failure') ||
+        msg.includes('Stream Errored') ||
+        msg.includes('write EPIPE') ||
+        msg.includes('read ECONNRESET') ||
+        msg.includes('socket hang up') ||
+        msg.includes('EventEmitter') ||
+        msg.includes('prekey') ||
+        msg.includes('Closing open session')
+    ) return;
+    console.error(chalk.red('  [💖 LADY NOXIS] unhandledRejection:'), msg);
 });
 process.on('uncaughtException', (err) => {
     console.error(chalk.red('  [💖 LADY NOXIS] uncaughtException:'), err.message);
+    // Nicht crashen — Bot läuft weiter
 });
 
 startBot();
